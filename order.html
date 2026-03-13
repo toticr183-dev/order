@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📱 VoteEase - Telegram Order Bot</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0088cc 0%, #00a3e0 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .telegram-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 30px 70px rgba(0, 136, 204, 0.4);
+            border: 3px solid #0088cc;
+        }
+
+        .telegram-header {
+            background: #0088cc;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .telegram-header h1 {
+            font-size: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .telegram-header p {
+            opacity: 0.9;
+            margin-top: 10px;
+        }
+
+        .telegram-body {
+            padding: 30px;
+            background: #f5f5f5;
+        }
+
+        .chat-bubble {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #0088cc;
+            animation: slideIn 0.3s ease;
+        }
+
+        .chat-bubble.bot {
+            background: #e8f5fe;
+            border-left-color: #00a3e0;
+        }
+
+        .chat-bubble.user {
+            background: white;
+            border-left-color: #34b7f1;
+        }
+
+        .bot-icon {
+            width: 40px;
+            height: 40px;
+            background: #0088cc;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 10px;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .telegram-form {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        .member-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 10px;
+        }
+
+        .telegram-btn {
+            background: #0088cc;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            width: 100%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .telegram-btn:hover {
+            background: #00a3e0;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,136,204,0.4);
+        }
+
+        .payment-info {
+            background: #f0f9ff;
+            border: 2px dashed #0088cc;
+            padding: 15px;
+            border-radius: 15px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .price-tag {
+            font-size: 2rem;
+            color: #0088cc;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="telegram-container">
+        <div class="telegram-header">
+            <h1>
+                <span>🤖</span>
+                VoteEase Telegram Bot
+                <span>📱</span>
+            </h1>
+            <p>Order your group website in minutes!</p>
+        </div>
+
+        <div class="telegram-body">
+            <!-- Chat Simulation -->
+            <div class="chat-bubble bot">
+                <div style="display: flex; align-items: center;">
+                    <span class="bot-icon">🤖</span>
+                    <div>
+                        <strong>VoteEase Bot</strong> <span style="color: #666; font-size: 0.8rem;">Online</span>
+                    </div>
+                </div>
+                <p style="margin-top: 10px;">👋 Hello! Ready to order your Grade 11NC voting system for Mr. Enyew?</p>
+                <p>📋 Please fill in your group details below:</p>
+            </div>
+
+            <div class="telegram-form">
+                <h3 style="margin-bottom: 20px; color: #0088cc;">📝 Group Information</h3>
+                
+                <div class="form-group">
+                    <label>👥 Group Name/Number:</label>
+                    <input type="text" id="teleGroupName" placeholder="e.g., Group 1 - Tech Titans">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px;">
+                    <div class="form-group">
+                        <label>📅 Submission Date:</label>
+                        <input type="text" value="March 15, 2024" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label>👨‍🏫 Teacher:</label>
+                        <input type="text" value="Mr. Enyew" readonly>
+                    </div>
+                </div>
+
+                <h3 style="margin: 20px 0; color: #0088cc;">👥 Team Members (7)</h3>
+                
+                <!-- Dynamic member inputs -->
+                <div id="telegramMembers">
+                    <!-- JavaScript will populate this -->
+                </div>
+
+                <button class="telegram-btn" onclick="sendToTelegram()">
+                    <span>✈️</span>
+                    Send Order to Telegram
+                    <span>🤖</span>
+                </button>
+
+                <div class="payment-info">
+                    <div class="price-tag">💰 350 ETB</div>
+                    <p style="margin-top: 10px;">✅ Payment on delivery | ⏱️ 24-hour turnaround</p>
+                    <p style="font-size: 0.9rem; color: #666;">✨ Includes GitHub deployment + Team cards ✨</p>
+                </div>
+            </div>
+
+            <div class="chat-bubble user" style="margin-top: 20px;">
+                <div style="display: flex; align-items: center;">
+                    <span style="width: 40px; height: 40px; background: #34b7f1; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; color: white; margin-right: 10px;">👤</span>
+                    <div>
+                        <strong>You</strong> <span style="color: #666; font-size: 0.8rem;">typing...</span>
+                    </div>
+                </div>
+                <p style="margin-top: 10px; color: #666;">Fill in details above and click send! 👆</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Generate member input fields
+        const membersDiv = document.getElementById('telegramMembers');
+        let membersHtml = '';
+        
+        for(let i = 1; i <= 7; i++) {
+            membersHtml += `
+                <div class="member-row">
+                    <input type="text" id="teleName${i}" placeholder="Member ${i} full name" class="tele-name">
+                    <input type="text" id="teleRole${i}" placeholder="Role (e.g., Developer)" class="tele-role">
+                </div>
+            `;
+        }
+        membersDiv.innerHTML = membersHtml;
+
+        function sendToTelegram() {
+            const groupName = document.getElementById('teleGroupName').value;
+            
+            // Collect members
+            let members = [];
+            for(let i = 1; i <= 7; i++) {
+                const name = document.getElementById(`teleName${i}`).value;
+                const role = document.getElementById(`teleRole${i}`).value;
+                if(name) {
+                    members.push({ name, role: role || 'Team Member', isLeader: i === 1 });
+                }
+            }
+
+            if(!groupName) {
+                alert('Please enter group name!');
+                return;
+            }
+
+            if(members.length < 7) {
+                alert('Please fill in all 7 team members!');
+                return;
+            }
+
+            // Format message for Telegram
+            let message = `🚀 *NEW VOTEEASE ORDER* 🚀%0A%0A`;
+            message += `📌 *Group:* ${groupName}%0A`;
+            message += `📅 *Date:* March 15, 2024%0A`;
+            message += `👨‍🏫 *Teacher:* Mr. Enyew%0A`;
+            message += `📚 *Class:* Grade 11NC%0A%0A`;
+            message += `👥 *TEAM MEMBERS:*%0A`;
+            
+            members.forEach((m, i) => {
+                message += `${i+1}. *${m.name}* - ${m.role} ${m.isLeader ? '👑 LEADER' : ''}%0A`;
+            });
+            
+            message += `%0A💰 *Total:* 350 ETB (Pay on delivery)%0A`;
+            message += `⏱️ *Delivery:* Within 24 hours%0A%0A`;
+            message += `✨ *Includes:* GitHub Pages + Beautiful Team Cards ✨`;
+
+            // YOUR TELEGRAM BOT LINK - Replace with your actual bot
+            const yourTelegramUsername = "drewtoti1"; // CHANGE THIS TO YOUR USERNAME
+            window.open(`https://t.me/${yourTelegramUsername}?text=${message}`);
+        }
+    </script>
+</body>
+</html>
